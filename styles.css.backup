@@ -1,0 +1,646 @@
+/* ============================================
+   SHAPE PLAYGROUND - Extracted from MiniHelper
+   ============================================ */
+
+:root {
+    --shape-scale: 350px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    overscroll-behavior: none;
+}
+
+body {
+    width: 100vw;
+    height: 100dvh;
+    background: #1C2B39;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    position: fixed;
+    inset: 0;
+}
+
+/* ============================================
+   BACKGROUND LAYER
+   ============================================ */
+
+.background-layer {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    z-index: 0;
+    background: #1C2B39;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.grass-field {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    pointer-events: none;
+}
+
+.grass-tuft {
+    position: absolute;
+    width: 12px;
+    height: 10px;
+    pointer-events: none;
+}
+
+.grass-tuft::before {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 6px;
+    border-radius: 1px;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+}
+
+.grass-tuft::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 5px;
+    border-radius: 1px;
+    bottom: 0;
+}
+
+.grass-tuft.dark::before {
+    background: #1d3f3b;
+    box-shadow: -4px 1px 0 #1d3f3b, 4px 1px 0 #1d3f3b;
+    transform: translateX(-50%) rotate(0deg);
+}
+
+.grass-tuft.dark::after {
+    background: #1d3f3b;
+    left: 1px;
+    transform: rotate(-25deg);
+    box-shadow: 8px 0 0 #1d3f3b;
+}
+
+.grass-tuft.light::before {
+    background: #395b31;
+    box-shadow: -4px 1px 0 #395b31, 4px 1px 0 #395b31;
+    transform: translateX(-50%) rotate(0deg);
+}
+
+.grass-tuft.light::after {
+    background: #395b31;
+    left: 1px;
+    transform: rotate(-25deg);
+    box-shadow: 8px 0 0 #395b31;
+}
+
+/* ============================================
+   SPAWN AREA - Full viewport
+   ============================================ */
+
+.spawn-area {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* ============================================
+   HINT TEXT
+   ============================================ */
+
+.hint {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+    z-index: 100;
+    pointer-events: none;
+    transition: opacity 1s ease-out;
+}
+
+.hint.hidden {
+    opacity: 0;
+}
+
+/* ============================================
+   SHAPE STYLES
+   ============================================ */
+
+.spawned-shape {
+    position: absolute;
+    perspective: 200px;
+}
+
+.shape-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transform-origin: center bottom;
+    transition: transform 0.15s ease-out;
+    transform-style: preserve-3d;
+}
+
+.shape-wrapper > [class^="shape-"]:not(.shape-shadow):not(.shape-legs):not(.shape-edge) {
+    position: relative;
+    z-index: 100;
+}
+
+/* Flat color shapes */
+.shape-square {
+    width: calc(var(--shape-scale) * 0.070);
+    height: calc(var(--shape-scale) * 0.070);
+    background: currentColor;
+    border-radius: 4px;
+}
+
+.shape-circle {
+    width: calc(var(--shape-scale) * 0.070);
+    height: calc(var(--shape-scale) * 0.070);
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.shape-triangle {
+    width: calc(var(--shape-scale) * 0.076);
+    height: calc(var(--shape-scale) * 0.070);
+    background: currentColor;
+    clip-path: url(#rounded-triangle);
+}
+
+.shape-flower {
+    width: calc(var(--shape-scale) * 0.083);
+    height: calc(var(--shape-scale) * 0.083);
+    position: relative;
+}
+
+.shape-flower::before {
+    content: '';
+    position: absolute;
+    width: calc(var(--shape-scale) * 0.038);
+    height: calc(var(--shape-scale) * 0.038);
+    background: currentColor;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+.shape-flower::after {
+    content: '';
+    position: absolute;
+    width: calc(var(--shape-scale) * 0.035);
+    height: calc(var(--shape-scale) * 0.035);
+    background: currentColor;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow:
+        0px -8px 0 currentColor,
+        7.6px -2.5px 0 currentColor,
+        4.7px 6.5px 0 currentColor,
+        -4.7px 6.5px 0 currentColor,
+        -7.6px -2.5px 0 currentColor;
+}
+
+.shape-star {
+    width: calc(var(--shape-scale) * 0.105);
+    height: calc(var(--shape-scale) * 0.105);
+    background: currentColor;
+    clip-path: url(#puffy-star);
+}
+
+/* ============================================
+   SHAPE LEGS & SHADOW
+   ============================================ */
+
+.shape-shadow {
+    position: absolute;
+    bottom: calc(var(--shape-scale) * -0.007);
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(var(--shape-scale) * 0.051);
+    height: calc(var(--shape-scale) * 0.026);
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    z-index: 0;
+    transition: all 0.2s ease-out;
+    pointer-events: none;
+}
+
+.shape-legs {
+    display: flex;
+    justify-content: center;
+    gap: calc(var(--shape-scale) * 0.015);
+    margin-top: calc(var(--shape-scale) * -0.012);
+    position: relative;
+    z-index: 101;
+}
+
+.shape-leg {
+    width: calc(var(--shape-scale) * 0.007);
+    height: calc(var(--shape-scale) * 0.025);
+    background: currentColor;
+    border-radius: 1px;
+    transform-origin: top center;
+}
+
+.shape-star ~ .shape-legs {
+    margin-top: calc(var(--shape-scale) * -0.022);
+}
+
+/* ============================================
+   SHAPE EYES
+   ============================================ */
+
+.shape-eyes {
+    position: absolute;
+    display: flex;
+    gap: 3px;
+    z-index: 102;
+    pointer-events: none;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.shape-eye {
+    width: 5px;
+    height: 5px;
+    background: #ffffff;
+    border-radius: 50%;
+    position: relative;
+}
+
+/* Blink animation */
+.shape-eye.blink {
+    animation: eye-blink 0.15s ease-in-out;
+}
+
+@keyframes eye-blink {
+    0% { transform: scaleY(1); }
+    50% { transform: scaleY(0.05); }
+    100% { transform: scaleY(1); }
+}
+
+/* Eye positioning - placed inside the shape div, so top is relative to shape */
+.shape-circle .shape-eyes { top: 25%; }
+.shape-square .shape-eyes { top: 25%; }
+.shape-triangle .shape-eyes { top: 45%; }
+.shape-flower .shape-eyes { top: 28%; }
+.shape-star .shape-eyes { top: 30%; }
+
+/* ============================================
+   SPAWN ANIMATIONS
+   ============================================ */
+
+.spawn-animation {
+    animation: spawn-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes spawn-in {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.8) rotate(15deg);
+        opacity: 1;
+    }
+    70% {
+        transform: scale(0.7) rotate(-10deg);
+    }
+    85% {
+        transform: scale(1.2) rotate(5deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.spawn-wiggle {
+    animation: wiggle-settle 0.6s ease-out forwards;
+}
+
+@keyframes wiggle-settle {
+    0% { transform: rotate(0deg) scale(1); }
+    20% { transform: rotate(-12deg) scale(1.1); }
+    40% { transform: rotate(10deg) scale(0.95); }
+    60% { transform: rotate(-6deg) scale(1.05); }
+    80% { transform: rotate(3deg) scale(0.98); }
+    100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes happy-hop {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* ============================================
+   VFX PARTICLES
+   ============================================ */
+
+.spawn-particle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.spawn-sparkle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.collision-line {
+    position: absolute;
+    width: 2px;
+    height: 8px;
+    background: #ffffff;
+    border-radius: 1px;
+    pointer-events: none;
+    transform-origin: center center;
+    z-index: 1000;
+}
+
+.trail-particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.drop-shockwave {
+    position: absolute;
+    border-radius: 50%;
+    border: 3px solid;
+    pointer-events: none;
+}
+
+/* ============================================
+   VFX INDICATORS
+   ============================================ */
+
+.push-exclamation {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 16px;
+    font-weight: bold;
+    color: #ff4444;
+    pointer-events: none;
+    animation: exclamation-pop 1s ease-out forwards;
+}
+
+@keyframes exclamation-pop {
+    0% {
+        transform: translateX(-50%) scale(0.5) translateY(0);
+        opacity: 0;
+    }
+    15% {
+        transform: translateX(-50%) scale(1.1) translateY(-5px);
+        opacity: 1;
+    }
+    30% {
+        transform: translateX(-50%) scale(1) translateY(-8px);
+        opacity: 1;
+    }
+    70% {
+        transform: translateX(-50%) scale(1) translateY(-10px);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-50%) scale(1) translateY(-25px);
+        opacity: 0;
+    }
+}
+
+.hop-happy {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 18px;
+    color: #ffffff;
+    pointer-events: none;
+    animation: happy-pop 0.8s ease-out forwards;
+}
+
+@keyframes happy-pop {
+    0% {
+        transform: translateX(-50%) scale(0.5) translateY(0);
+        opacity: 0;
+    }
+    15% {
+        transform: translateX(-50%) scale(1.1) translateY(-5px);
+        opacity: 1;
+    }
+    30% {
+        transform: translateX(-50%) scale(1) translateY(-8px);
+        opacity: 1;
+    }
+    70% {
+        transform: translateX(-50%) scale(1) translateY(-10px);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-50%) scale(1) translateY(-25px);
+        opacity: 0;
+    }
+}
+
+.interaction-speech-bubble {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 3px 5px;
+    background: #ffffff;
+    border-radius: 5px;
+    font-size: 8px;
+    font-weight: bold;
+    color: #333;
+    pointer-events: none;
+    animation: speech-bubble-pop 3s ease-out forwards;
+}
+
+@keyframes speech-bubble-pop {
+    0% { transform: translateX(-50%) scale(0); opacity: 0; }
+    10% { transform: translateX(-50%) scale(1.1) translateY(-5px); opacity: 1; }
+    20% { transform: translateX(-50%) scale(1) translateY(-8px); opacity: 1; }
+    80% { transform: translateX(-50%) scale(1) translateY(-10px); opacity: 1; }
+    100% { transform: translateX(-50%) scale(0.8) translateY(-20px); opacity: 0; }
+}
+
+/* ============================================
+   DRAG STYLES
+   ============================================ */
+
+/* 3D edge element - sits behind the shape to simulate thickness */
+.shape-edge {
+    position: absolute;
+    top: 2px;
+    left: -2px;
+    width: 100%;
+    height: 100%;
+    z-index: 99;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+}
+
+/* Edge copies the shape's visual but darker, offset reveals on tilt */
+.shape-edge .edge-circle {
+    width: calc(var(--shape-scale) * 0.070);
+    height: calc(var(--shape-scale) * 0.070);
+    background: currentColor;
+    border-radius: 50%;
+    filter: brightness(0.55);
+}
+
+.shape-edge .edge-triangle {
+    width: calc(var(--shape-scale) * 0.076);
+    height: calc(var(--shape-scale) * 0.070);
+    background: currentColor;
+    clip-path: url(#rounded-triangle);
+    filter: brightness(0.55);
+}
+
+.shape-edge .edge-square {
+    width: calc(var(--shape-scale) * 0.070);
+    height: calc(var(--shape-scale) * 0.070);
+    background: currentColor;
+    border-radius: 4px;
+    filter: brightness(0.55);
+}
+
+.shape-edge .edge-flower {
+    width: calc(var(--shape-scale) * 0.083);
+    height: calc(var(--shape-scale) * 0.083);
+    position: relative;
+    filter: brightness(0.55);
+}
+
+.shape-edge .edge-flower::before {
+    content: '';
+    position: absolute;
+    width: calc(var(--shape-scale) * 0.038);
+    height: calc(var(--shape-scale) * 0.038);
+    background: currentColor;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+.shape-edge .edge-flower::after {
+    content: '';
+    position: absolute;
+    width: calc(var(--shape-scale) * 0.035);
+    height: calc(var(--shape-scale) * 0.035);
+    background: currentColor;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow:
+        0px -8px 0 currentColor,
+        7.6px -2.5px 0 currentColor,
+        4.7px 6.5px 0 currentColor,
+        -4.7px 6.5px 0 currentColor,
+        -7.6px -2.5px 0 currentColor;
+}
+
+.shape-edge .edge-star {
+    width: calc(var(--shape-scale) * 0.105);
+    height: calc(var(--shape-scale) * 0.105);
+    background: currentColor;
+    clip-path: url(#puffy-star);
+    filter: brightness(0.55);
+}
+
+/* Show edge when dragging */
+.spawned-shape.dragging .shape-edge {
+    opacity: 1;
+}
+
+.spawned-shape.dragging {
+    z-index: 99999;
+    cursor: grabbing;
+    transition: none;
+}
+
+.spawned-shape.dragging .shape-wrapper {
+    transition: none;
+}
+
+/* Hide the shape's own shadow when dragging - the separate dragged-shadow element handles it */
+.spawned-shape.dragging .shape-shadow {
+    display: none;
+}
+
+.dragged-shadow {
+    position: absolute;
+    width: 36px;
+    height: 18px;
+    background: rgba(0, 0, 0, 0.18);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    filter: blur(3px);
+}
+
+.spawned-shape:not(.dragging) {
+    cursor: grab;
+}
+
+/* Death / despawn animation */
+.death-animation {
+    animation: death-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    pointer-events: none;
+}
+
+@keyframes death-pop {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    30% {
+        transform: translateY(-25px) scale(1.3);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-40px) scale(0);
+        opacity: 0;
+    }
+}

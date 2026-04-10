@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Shape Playground</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- SVG definitions for clip paths -->
+    <svg width="0" height="0" style="position:absolute">
+        <defs>
+            <clipPath id="puffy-star" clipPathUnits="objectBoundingBox">
+                <path d="M 0.5 0.02 C 0.55 0.02, 0.58 0.12, 0.62 0.22 C 0.66 0.28, 0.78 0.28, 0.88 0.30 C 0.98 0.32, 0.98 0.38, 0.92 0.44 C 0.84 0.52, 0.80 0.56, 0.78 0.62 C 0.76 0.72, 0.82 0.82, 0.80 0.90 C 0.78 0.98, 0.70 0.98, 0.64 0.92 C 0.56 0.84, 0.54 0.78, 0.50 0.74 C 0.46 0.78, 0.44 0.84, 0.36 0.92 C 0.30 0.98, 0.22 0.98, 0.20 0.90 C 0.18 0.82, 0.24 0.72, 0.22 0.62 C 0.20 0.56, 0.16 0.52, 0.08 0.44 C 0.02 0.38, 0.02 0.32, 0.12 0.30 C 0.22 0.28, 0.34 0.28, 0.38 0.22 C 0.42 0.12, 0.45 0.02, 0.50 0.02 Z"/>
+            </clipPath>
+            <clipPath id="rounded-triangle" clipPathUnits="objectBoundingBox">
+                <path d="M 0.5 0.06 C 0.54 0.06, 0.56 0.1, 0.58 0.14 L 0.92 0.82 C 0.96 0.9, 0.93 0.98, 0.86 0.98 L 0.14 0.98 C 0.07 0.98, 0.04 0.9, 0.08 0.82 L 0.42 0.14 C 0.44 0.1, 0.46 0.06, 0.5 0.06 Z"/>
+            </clipPath>
+        </defs>
+    </svg>
+</head>
+<body>
+    <!-- Background layer with grass -->
+    <div class="background-layer">
+        <div class="grass-field">
+            <div class="grass-tuft dark" style="top: 3%; left: 18%;"></div>
+            <div class="grass-tuft light" style="top: 1%; left: 55%;"></div>
+            <div class="grass-tuft dark" style="top: 5%; left: 82%;"></div>
+            <div class="grass-tuft light" style="top: 7%; left: 30%;"></div>
+            <div class="grass-tuft dark" style="top: 6%; left: 65%;"></div>
+            <div class="grass-tuft light" style="top: 9%; left: 10%;"></div>
+            <div class="grass-tuft dark" style="top: 10%; left: 88%;"></div>
+            <div class="grass-tuft light" style="top: 12%; left: 40%;"></div>
+            <div class="grass-tuft dark" style="top: 14%; left: 72%;"></div>
+            <div class="grass-tuft light" style="top: 16%; left: 22%;"></div>
+            <div class="grass-tuft dark" style="top: 18%; left: 58%;"></div>
+            <div class="grass-tuft light" style="top: 20%; left: 5%;"></div>
+            <div class="grass-tuft dark" style="top: 22%; left: 85%;"></div>
+            <div class="grass-tuft light" style="top: 24%; left: 35%;"></div>
+            <div class="grass-tuft dark" style="top: 26%; left: 68%;"></div>
+            <div class="grass-tuft light" style="top: 28%; left: 15%;"></div>
+            <div class="grass-tuft dark" style="top: 30%; left: 50%;"></div>
+            <div class="grass-tuft light" style="top: 33%; left: 92%;"></div>
+            <div class="grass-tuft dark" style="top: 35%; left: 28%;"></div>
+            <div class="grass-tuft light" style="top: 37%; left: 75%;"></div>
+            <div class="grass-tuft dark" style="top: 40%; left: 42%;"></div>
+            <div class="grass-tuft light" style="top: 43%; left: 8%;"></div>
+            <div class="grass-tuft dark" style="top: 45%; left: 62%;"></div>
+            <div class="grass-tuft light" style="top: 48%; left: 32%;"></div>
+            <div class="grass-tuft dark" style="top: 50%; left: 80%;"></div>
+            <div class="grass-tuft light" style="top: 53%; left: 48%;"></div>
+            <div class="grass-tuft dark" style="top: 56%; left: 12%;"></div>
+            <div class="grass-tuft light" style="top: 58%; left: 70%;"></div>
+            <div class="grass-tuft dark" style="top: 61%; left: 38%;"></div>
+            <div class="grass-tuft light" style="top: 64%; left: 88%;"></div>
+            <div class="grass-tuft dark" style="top: 66%; left: 20%;"></div>
+            <div class="grass-tuft light" style="top: 69%; left: 55%;"></div>
+            <div class="grass-tuft dark" style="top: 72%; left: 78%;"></div>
+            <div class="grass-tuft light" style="top: 75%; left: 5%;"></div>
+            <div class="grass-tuft dark" style="top: 77%; left: 45%;"></div>
+            <div class="grass-tuft light" style="top: 80%; left: 65%;"></div>
+            <div class="grass-tuft dark" style="top: 83%; left: 25%;"></div>
+            <div class="grass-tuft light" style="top: 86%; left: 90%;"></div>
+            <div class="grass-tuft dark" style="top: 88%; left: 52%;"></div>
+            <div class="grass-tuft light" style="top: 91%; left: 15%;"></div>
+            <div class="grass-tuft dark" style="top: 94%; left: 72%;"></div>
+            <div class="grass-tuft light" style="top: 97%; left: 38%;"></div>
+        </div>
+    </div>
+
+    <!-- Spawn area - full viewport -->
+    <div class="spawn-area" id="spawn-area"></div>
+
+    <!-- Hint text -->
+    <div class="hint" id="hint">Tap anywhere to add shapes</div>
+
+    <script src="app.js"></script>
+</body>
+</html>
